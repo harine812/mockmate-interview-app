@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MockMate</title>
+<meta name="claude:search" content="MockMate is a mock interview practice platform with a landing page, login and registration. Pick a role, answer timed questions, get keyword feedback, model answers and a progress chart. Dark charcoal and orange design.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--bg:#101010;--bg2:#181818;--c:#202020;--b:#393939;--t:#fff;--m:#B3B3B3;--p:#FF6A00;--p2:#EA580C;--ok:#34d399;--bad:#fb7185;--g:linear-gradient(135deg,#FF6A00,#EA580C);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t);background:var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(600px 420px at 85% 8%,rgba(255,106,0,.20),transparent 70%),radial-gradient(520px 420px at 5% 85%,rgba(234,88,12,.14),transparent 70%)}
+header,main,#site{position:relative;z-index:1}
+a{color:var(--p);text-decoration:none}
+header{display:flex;align-items:center;gap:18px;padding:13px 24px;background:rgba(16,16,16,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:9}
+.brand{font-size:21px;font-weight:800;color:#fff;margin-right:auto}.brand span{color:var(--p)}
+.links{display:flex;gap:4px}.links a{color:var(--m);padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;transition:.2s}.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.burger{display:none;padding:8px 13px}
+button,.btn{display:inline-block;background:var(--g);color:#fff;border:0;padding:12px 24px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:.25s;box-shadow:0 0 22px rgba(255,106,0,.35);text-align:center}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(255,106,0,.6)}button:active{transform:scale(.97)}button:disabled{opacity:.5}
+button.ghost,.btn.ghost{background:rgba(255,255,255,.04);color:#fff;border:1px solid var(--b);box-shadow:none}button.ghost:hover,.btn.ghost:hover{border-color:var(--p);box-shadow:0 0 18px rgba(255,106,0,.3)}
+header .btn,header button{padding:9px 16px;font-size:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}section{padding:76px 0;scroll-margin-top:64px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:60px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid rgba(255,106,0,.4);background:rgba(255,106,0,.1);color:#ff9a4d;border-radius:99px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-1.5px;margin:16px 0}.hero h1 em{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;max-width:520px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.cta .btn,.cta button{padding:15px 28px;font-size:16px}
+.art{position:relative;min-height:380px;display:grid;place-items:center}.bot{width:min(320px,80%);filter:drop-shadow(0 20px 50px rgba(255,106,0,.35));animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.fc{position:absolute;background:rgba(32,32,32,.88);border:1px solid var(--b);border-radius:14px;padding:10px 14px;font-size:13px;backdrop-filter:blur(10px);box-shadow:0 0 26px rgba(255,106,0,.18);animation:bob 5s ease-in-out infinite}
+.fc small{display:block;color:var(--m);font-size:11px;margin-bottom:2px}.f1{top:4%;left:0}.f2{top:38%;right:-2%;animation-delay:-2s}.f3{bottom:6%;left:4%;animation-delay:-3.5s}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.8px;margin:0 0 10px}.sec{text-align:center;max-width:620px;margin:0 auto 38px}p{color:var(--m);line-height:1.65}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.card{background:rgba(32,32,32,.72);border:1px solid var(--b);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);animation:up .5s ease both}
+.grid .card{margin:0;transition:.25s}.grid .card:hover{border-color:rgba(255,106,0,.55);box-shadow:0 0 34px rgba(255,106,0,.18)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--g);display:grid;place-items:center;font-size:24px;margin-bottom:14px;box-shadow:0 0 22px rgba(255,106,0,.4)}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;font-size:15px}.stat{text-align:center}.stat b{display:block;font-size:34px;color:var(--p)}
+.num{width:38px;height:38px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.note{font-size:13px;color:var(--m);text-align:center;margin-top:18px}
+.badge{display:inline-block;font-size:11px;font-weight:800;color:#ff9a4d;border:1px solid rgba(255,106,0,.4);border-radius:99px;padding:2px 9px;margin-bottom:10px}
+.faq{max-width:760px;margin:0 auto}.faq details{background:rgba(32,32,32,.72);border:1px solid var(--b);border-radius:14px;padding:16px 20px;margin-bottom:10px}.faq summary{font-weight:700;cursor:pointer;color:#fff}.faq p{margin:10px 0 0}
+.final{text-align:center;padding:52px 20px;border-radius:28px;border:1px solid rgba(255,106,0,.4);background:radial-gradient(500px 240px at 50% 0,rgba(255,106,0,.28),rgba(24,24,24,.9))}
+footer{border-top:1px solid var(--b);background:var(--bg2);padding:40px 0 26px;margin-top:30px}.fgrid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}.fgrid a{display:block;color:var(--m);margin:6px 0}.copy{text-align:center;color:var(--m);font-size:13px;margin-top:26px}
+.authwrap{max-width:440px;margin:0 auto;padding:46px 16px}.authwrap h2{font-size:28px}
+h2.t{font-size:24px;margin:0 0 8px}main{max-width:740px;margin:0 auto;padding:26px 16px 50px}
+.hi{text-align:center;padding:14px 0 20px}.hi h1{margin:0 0 6px;font-size:clamp(26px,5vw,36px)}
+input,textarea,select{width:100%;padding:14px 16px;border:1px solid var(--b);border-radius:14px;background:#141414;color:#fff;font:inherit;margin:7px 0;transition:.25s}
+input::placeholder,textarea::placeholder{color:#777}input:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 4px rgba(255,106,0,.15)}textarea{min-height:160px;resize:vertical}
+.roles{display:grid;gap:12px}.role{display:flex;align-items:center;gap:16px;text-align:left;background:rgba(255,255,255,.03);color:#fff;border:1px solid var(--b);box-shadow:none;padding:16px;width:100%}
+.role:hover{border-color:var(--p);background:rgba(255,106,0,.07);box-shadow:0 0 30px rgba(255,106,0,.2)}
+.role .ic{font-size:28px;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:var(--g);flex:none}.role b{display:block;font-size:17px}.role small{color:var(--m);font-weight:400}
+.bar{height:8px;background:#2a2a2a;border-radius:9px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:var(--g);box-shadow:0 0 14px var(--p);transition:width .5s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.timer{font-weight:800;color:var(--p);background:rgba(255,106,0,.1);border:1px solid rgba(255,106,0,.35);padding:5px 14px;border-radius:99px;font-variant-numeric:tabular-nums}.timer.low{color:var(--bad);border-color:rgba(251,113,133,.5);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.55}}
+.ring{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;margin:12px auto;font-size:42px;font-weight:800;filter:drop-shadow(0 0 22px rgba(255,106,0,.45))}.ring span{background:#141414;width:126px;height:126px;border-radius:50%;display:grid;place-items:center}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;margin:5px 5px 0 0;font-weight:600;border:1px solid transparent}.y{background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.3)}.n{background:rgba(251,113,133,.12);color:var(--bad);border-color:rgba(251,113,133,.3)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:22px;overflow-x:auto}.chart div{flex:1;min-width:30px;background:var(--g);border-radius:9px 9px 0 0;position:relative;box-shadow:0 0 16px rgba(255,106,0,.4)}
+.chart small{position:absolute;top:-19px;width:100%;text-align:center;font-size:12px;color:var(--m);font-weight:700}
+.err{color:var(--bad);font-size:14px;min-height:20px}details summary{cursor:pointer}.card details summary{color:var(--p);font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;place-items:center;z-index:30;padding:16px}.modal.on{display:grid}.mbox{width:100%;max-width:520px;background:var(--c);border:1px solid var(--b);border-radius:22px;padding:24px;box-shadow:0 0 60px rgba(255,106,0,.25)}
+.rec{background:linear-gradient(135deg,#dc2626,#991b1b)!important}.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}.dots i{width:8px;height:8px;border-radius:50%;background:#444}.dots i.on{background:var(--p)}
+@media(max-width:860px){.hero,.about{grid-template-columns:1fr}.grid,.grid4{grid-template-columns:1fr 1fr}.art{min-height:340px}.burger{display:block}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(16,16,16,.97);border-bottom:1px solid var(--b);padding:10px 16px}body.mo .links{display:flex}header{flex-wrap:nowrap}.brand{margin-right:auto}}
+@media(max-width:560px){.grid,.grid4{grid-template-columns:1fr}section{padding:54px 0}.acts .ghost{display:none}.f2{right:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="hdr"></header><div id="site"></div><main id="app" hidden></main><div class="modal" id="dm" onclick="if(event.target==this)demoClose()"><div class="mbox" id="mb"></div></div>
+<!--SHIM-->
+<script>
+const app=document.getElementById('app'),site=document.getElementById('site'),hdr=document.getElementById('hdr');let mode='site';
+let tok=localStorage.getItem('mm_t'),user=localStorage.getItem('mm_n'),isAdmin=localStorage.getItem('mm_a')=='1',edit=null,role='',Q=[],A=[],i=0,left=90,tick;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,body,method){const r=await fetch(p,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:body&&JSON.stringify(body)});
+let d={};try{d=await r.json()}catch(e){}if(!r.ok){if(r.status==401&&!p.includes('login')&&!p.includes('signup'))logout();throw new Error(d.error||'Something went wrong')}return d}
+function logout(){localStorage.removeItem('mm_t');localStorage.removeItem('mm_n');localStorage.removeItem('mm_a');tok=user=null;isAdmin=false;clearInterval(tick);if(location.hash=='#home')route();else location.hash='#home'}
+function setNav(){const l=['home','features','about','testimonials','faq'];
+hdr.innerHTML=mode=='app'?`<a class="brand" href="#home">🎤 Mock<span>Mate</span></a><div class="acts"><button class="ghost" onclick="home()">Home</button><button class="ghost" onclick="hist()">History</button>${isAdmin?'<button class="ghost" onclick="adminView()">Admin</button>':''}<button class="ghost" onclick="logout()">Logout</button></div>`
+:`<a class="brand" href="#home">🎤 Mock<span>Mate</span></a><nav class="links">${l.map(x=>`<a href="#${x}">${x[0].toUpperCase()+x.slice(1)}</a>`).join('')}</nav><div class="acts">${tok?'<a class="btn" href="#app">Dashboard</a>':'<a class="btn ghost" href="#login">Login</a><a class="btn" href="#register">Get Started</a>'}</div><button class="burger ghost" aria-label="Menu" onclick="document.body.classList.toggle('mo')">☰</button>`}
+function shell(m){mode=m;site.hidden=m=='app';app.hidden=m!='app';document.body.classList.remove('mo');setNav()}
+function authView(up,msg=''){site.dataset.v='a';site.innerHTML=`<div class="authwrap"><div class="card"><h2>${up?'Create your account':'Welcome back'}</h2><p>${up?'Join MockMate and start practising for free.':'Log in to continue your interview practice.'}</p>
+${up?'<input id="n" placeholder="Your name">':''}<input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password (6+ characters)"><div class="err" id="er">${esc(msg)}</div>
+<button style="width:100%" onclick="doAuth(${up})">${up?'Create account':'Log in'}</button>
+<p style="text-align:center">${up?'Already have an account? <a href="#login">Log in</a>':'New here? <a href="#register">Create an account</a>'}</p><p style="text-align:center;margin:0"><a href="#home">← Back to home</a></p></div></div>`}
+async function doAuth(up){try{const d=await api(up?'/api/signup':'/api/login',{name:val('n'),email:val('e'),password:val('p')});
+tok=d.token;user=d.name;isAdmin=!!d.admin;localStorage.setItem('mm_a',isAdmin?'1':'0');localStorage.setItem('mm_t',tok);localStorage.setItem('mm_n',user);location.hash='#app'}catch(e){document.getElementById('er').textContent=e.message}}
+const val=id=>(document.getElementById(id)||{}).value||'';
+async function home(){clearInterval(tick);stopRec();shell('app');try{const r=await api('/api/roles');
+app.innerHTML=`<div class="hi"><h1>Hi ${esc(user)} 👋</h1><p>Ready for your next mock interview?</p></div><div class="card"><h2 class="t">Choose your role</h2><p>Pick a role to start a timed mock interview (90 seconds per question).</p><div class="roles">${r.map(x=>`<button class="role" data-r="${esc(x)}"><span class="ic">${({'Full Stack Developer':'💻','Java Developer':'☕','HR Round':'🤝','Python Developer':'🐍','Web Developer':'🌐','SQL and Databases':'🗄️'})[x]||'🎯'}</span><span><b>${esc(x)}</b><small>Timed · 90 seconds per question</small></span></button>`).join('')}</div></div>`;
+app.querySelectorAll('.role').forEach(b=>b.onclick=()=>level(b.dataset.r))}catch(e){}}
+function stopRec(){try{rec&&rec.stop()}catch(e){}}
+let rec;
+function level(r){role=r;stopRec();app.innerHTML=`<div class="card"><h2 class="t">${esc(r)}</h2><p>Choose a difficulty level.</p><div class="roles">${[['all','🎯','All levels','Every question for this role'],['easy','🟢','Easy','Fundamentals and definitions'],['medium','🟡','Medium','Concepts and comparisons'],['hard','🔴','Hard','Deeper, trickier questions']].map(x=>`<button class="role" data-d="${x[0]}"><span class="ic">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}</div><p class="err" id="lv"></p><button class="ghost" onclick="home()">← Back</button></div>`;
+app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>start(role,b.dataset.d))}
+async function start(r,d){role=r;Q=await api('/api/questions/'+encodeURIComponent(r)+(d&&d!='all'?'?d='+d:''));if(!Q.length){level(r);document.getElementById('lv').textContent='No questions at this level yet. Try another level.';return}A=Q.map(()=>'');i=0;ask()}
+function startQs(r,qs){role=r;Q=qs;A=Q.map(()=>'');i=0;ask()}
+function mic(btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('vs');
+if(!SR){st.textContent='Voice is not supported in this browser. Try Chrome or Edge.';return}
+if(rec){stopRec();return}
+rec=new SR();rec.lang='en-IN';rec.continuous=true;rec.interimResults=false;const ta=document.getElementById('a');
+rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++)if(e.results[k].isFinal)ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+e.results[k][0].transcript.trim()};
+rec.onerror=e=>{st.textContent=e.error=='not-allowed'?'Microphone is blocked here. Allow it in the browser or open the page in its own tab.':'Voice error: '+e.error};
+rec.onend=()=>{rec=null;btn.textContent='🎤 Speak';btn.classList.remove('rec')};
+rec.start();btn.textContent='⏹ Stop';btn.classList.add('rec');st.textContent='Listening... speak your answer'}
+function ask(){left=90;clearInterval(tick);app.innerHTML=`<div class="card"><div class="row"><span>Question ${i+1} of ${Q.length}</span><span class="timer" id="tm">90s</span></div>
+<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${esc(Q[i])}</h2><textarea id="a" placeholder="Type your answer here...">${esc(A[i])}</textarea><div class="row" style="justify-content:flex-start;margin-bottom:12px"><button type="button" class="ghost" onclick="mic(this)">🎤 Speak</button><small id="vs" style="color:var(--m)">Type or speak your answer</small></div>
+<div class="row"><button class="ghost" onclick="home()">Quit</button><button onclick="next()">${i==Q.length-1?'Finish':'Next'}</button></div></div>`;
+tick=setInterval(()=>{left--;const t=document.getElementById('tm');if(!t)return clearInterval(tick);t.textContent=left+'s';t.className='timer'+(left<=15?' low':'');if(left<=0)next()},1000)}
+async function next(){A[i]=val('a');clearInterval(tick);stopRec();if(i<Q.length-1){i++;return ask()}
+try{show(await api('/api/submit',{role,qs:Q,answers:A}))}catch(e){alert(e.message)}}
+function show(r){const wk=r.items.filter(x=>x.score<60);window._wk=wk.map(x=>x.q);const c=r.total>=70?'var(--ok)':r.total>=40?'var(--p)':'var(--bad)';
+app.innerHTML=`<div class="card"><h2>Your result: ${esc(role)}</h2><div class="ring" style="background:conic-gradient(${c} ${r.total*3.6}deg,var(--b) 0)"><span>${r.total}</span></div>
+<p style="text-align:center">${r.total>=70?'Excellent! You are interview ready.':r.total>=40?'Good start. Cover the missed points to improve.':'Keep practising. Review the model answers below.'}</p>
+<div class="row"><button onclick="level(role)">Try again</button><button class="ghost" onclick="hist()">View history</button></div></div>
+${wk.length?`<div class="card"><h2 class="t">📉 Weak topics</h2><p>You scored below 60 on ${wk.length} question${wk.length>1?'s':''}. Revise these, then practise them again.</p>${wk.map(x=>`<div class="row" style="padding:9px 0;border-top:1px solid var(--b)"><span>${esc(x.q)}</span><b>${x.score}</b></div>`).join('')}<div style="margin-top:12px"><button onclick="startQs(role,window._wk)">Practice weak questions</button></div></div>`:'<div class="card"><h2 class="t">💪 No weak topics</h2><p>Every answer scored 60 or more. Try a harder level next.</p></div>'}
+${r.items.map((x,n)=>`<div class="card"><div class="row"><b>Q${n+1}. ${esc(x.q)}</b><b>${x.score}</b></div>
+<div>${x.covered.map(k=>`<span class="chip y">✓ ${esc(k)}</span>`).join('')}${x.missed.map(k=>`<span class="chip n">✗ ${esc(k)}</span>`).join('')}</div>
+<details><summary>Model answer</summary><p>${esc(x.model)}</p></details></div>`).join('')}`}
+async function hist(){clearInterval(tick);const h=await api('/api/history');
+app.innerHTML=`<div class="card"><h2>Your progress</h2>${h.length?`<div class="chart">${h.slice(-12).map(x=>`<div style="height:${Math.max(x.score,4)}%"><small>${x.score}</small></div>`).join('')}</div>
+<div class="grid">${[['Interviews',h.length],['Average score',Math.round(h.reduce((a,x)=>a+x.score,0)/h.length)],['Best score',Math.max(...h.map(x=>x.score))]].map(s=>`<div class="card stat"><b>${s[1]}</b><p>${s[0]}</p></div>`).join('')}</div>`:'<p>No interviews yet. Start your first one!</p>'}</div>
+${h.slice().reverse().map(x=>`<div class="card row"><span>${esc(x.role)}<br><small style="color:var(--m)">${esc(x.created)}</small></span><b>${x.score}/100</b></div>`).join('')}`}
+async function adminView(){clearInterval(tick);const l=await api('/api/admin/questions');const e=l.find(x=>x.id===edit)||{role:'',q:'',kw:'',a:'',d:'medium'};
+app.innerHTML=`<div class="card"><h2>${edit?'Edit question':'Add a question'}</h2>
+<input id="ar" list="rl" placeholder="Role (pick existing or type a new one)" value="${esc(e.role)}"><datalist id="rl">${[...new Set(l.map(x=>x.role))].map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
+<input id="aq" placeholder="Question" value="${esc(e.q)}"><select id="ad">${['easy','medium','hard'].map(d=>`<option value="${d}" ${(e.d||'medium')==d?'selected':''}>${d[0].toUpperCase()+d.slice(1)}</option>`).join('')}</select><input id="ak" placeholder="Keywords, separated by commas" value="${esc(e.kw)}">
+<textarea id="aa" placeholder="Model answer" style="min-height:90px">${esc(e.a)}</textarea><div class="err" id="er"></div>
+<div class="row"><button onclick="saveQ()">${edit?'Update':'Add question'}</button>${edit?'<button class="ghost" onclick="edit=null;adminView()">Cancel</button>':''}</div></div>
+<div class="card"><h2>All questions (${l.length})</h2>${l.map(x=>`<div style="padding:12px 0;border-top:1px solid var(--b)"><small style="color:var(--m)">${esc(x.role)} · ${esc(x.d||'medium')}</small><div>${esc(x.q)}</div>
+<div style="margin-top:8px;display:flex;gap:8px"><button class="ghost" onclick="edit=${x.id};adminView();scrollTo(0,0)">Edit</button><button class="ghost" onclick="delQ(${x.id},this)">Delete</button></div></div>`).join('')}</div>`}
+async function saveQ(){try{const b={role:val('ar').trim(),q:val('aq').trim(),kw:val('ak'),a:val('aa'),d:val('ad')};if(!b.role||!b.q||!b.kw.trim())throw new Error('Role, question and keywords are required');
+await api(edit?'/api/admin/questions/'+edit:'/api/admin/questions',b,edit?'PUT':'POST');edit=null;adminView()}catch(e){document.getElementById('er').textContent=e.message}}
+async function delQ(id,b){if(b.dataset.s!='1'){b.dataset.s='1';b.textContent='Tap again to confirm';return}await api('/api/admin/questions/'+id,null,'DELETE');adminView()}
+const IC=(e,t,d)=>`<div class="card"><div class="ico">${e}</div><h3>${t}</h3><p>${d}</p></div>`;
+function landing(){if(site.dataset.v=='l')return;site.dataset.v='l';const go=tok?'#app':'#register';
+site.innerHTML=`<div class="wrap"><section id="home" class="hero"><div><span class="pill">Interview preparation for students</span>
+<h1>Your Next Interview. <em>Your Best Performance.</em></h1><p>Practice, prepare and build confidence with MockMate — your AI-powered interview preparation platform.</p>
+<div class="cta"><a class="btn" href="${go}">Start Your Journey</a><button class="ghost" onclick="demoOpen()">▶ Watch Demo</button></div></div>
+<div class="art"><svg class="bot" viewBox="0 0 300 320" role="img" aria-label="MockMate AI assistant illustration"><defs><radialGradient id="hg" cx="35%" cy="28%"><stop offset="0" stop-color="#555"/><stop offset="1" stop-color="#151515"/></radialGradient><linearGradient id="og" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF8A33"/><stop offset="1" stop-color="#EA580C"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<ellipse cx="150" cy="304" rx="92" ry="11" fill="#FF6A00" opacity=".3" filter="url(#bl)"/><rect x="88" y="196" width="124" height="96" rx="42" fill="url(#hg)" stroke="#393939" stroke-width="2"/><circle cx="150" cy="240" r="15" fill="#FF6A00" filter="url(#bl)" opacity=".7"/><circle cx="150" cy="240" r="12" fill="url(#og)"/>
+<rect x="36" y="112" width="18" height="48" rx="9" fill="url(#hg)" stroke="#393939"/><rect x="246" y="112" width="18" height="48" rx="9" fill="url(#hg)" stroke="#393939"/><line x1="150" y1="44" x2="150" y2="70" stroke="#555" stroke-width="4"/><circle cx="150" cy="38" r="9" fill="url(#og)"/>
+<rect x="58" y="66" width="184" height="142" rx="64" fill="url(#hg)" stroke="#393939" stroke-width="2"/><rect x="80" y="96" width="140" height="82" rx="40" fill="#090909" stroke="#FF6A00" stroke-opacity=".4"/>
+<circle cx="118" cy="136" r="15" fill="#FF6A00" filter="url(#bl)" opacity=".8"/><circle cx="182" cy="136" r="15" fill="#FF6A00" filter="url(#bl)" opacity=".8"/><circle cx="118" cy="136" r="11" fill="url(#og)"/><circle cx="182" cy="136" r="11" fill="url(#og)"/><circle cx="114" cy="132" r="3" fill="#fff" opacity=".8"/><circle cx="178" cy="132" r="3" fill="#fff" opacity=".8"/>
+<path d="M132 160q18 11 36 0" stroke="#FF6A00" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div class="fc f1"><small>Sample question</small>What is encapsulation?</div><div class="fc f2"><small>Timer</small>⏱ 01:30 per answer</div><div class="fc f3"><small>Sample feedback</small><span class="chip y">✓ inherit</span><span class="chip n">✗ polymorph</span></div></div></section>
+<section id="trust"><div class="sec"><h2>What's inside today</h2><p>Only verified facts about the product. No made-up user counts or company logos.</p></div>
+<div class="grid grid4"><div class="card stat"><b>6</b><p>interview tracks</p></div><div class="card stat"><b>24</b><p>starter questions</p></div><div class="card stat"><b>90s</b><p>timed answers</p></div><div class="card stat"><b>100%</b><p>free to use</p></div></div></section>
+<section id="how"><div class="sec"><h2>How it works</h2><p>Three simple steps from practice to confidence.</p></div><div class="grid">
+<div class="card"><div class="num">1</div><h3>Choose Your Interview</h3><p>Pick a track: Full Stack, Java, Python, Web, SQL or HR.</p></div>
+<div class="card"><div class="num">2</div><h3>Take the Mock Interview</h3><p>Answer timed questions in your own words, just like the real thing.</p></div>
+<div class="card"><div class="num">3</div><h3>Get Instant Feedback</h3><p>See your score, the points you covered and missed, and a model answer.</p></div></div></section>
+<section id="features"><div class="sec"><h2>Everything you need to practise</h2><p>Real features, all working today.</p></div><div class="grid">
+${IC('🎯','Role-based interviews','Six tracks with questions chosen for each role.')}${IC('⏱️','Timed answers','A 90-second countdown per question builds speed and focus.')}${IC('🧠','Smart feedback','Concept and keyword matching shows what you covered and missed.')}
+${IC('📖','Model answers','Compare your answer with a clear, interview-ready one.')}${IC('📈','Progress history','Track every attempt and watch your score trend improve.')}${IC('🛠️','Admin question manager','Admins add, edit and delete questions and roles from the browser.')}${IC('🎤','Voice answers','Speak your answer and it is typed for you. Works in Chrome and Edge.')}${IC('📶','Difficulty levels','Practise Easy, Medium or Hard questions for each role.')}${IC('📉','Weak topic report','See where you scored low and re-practise only those questions.')}</div></section>
+<section id="about"><div class="about"><div><span class="pill">About MockMate</span><h2 style="margin-top:14px">Practice before it counts</h2></div>
+<div><p>Interviews feel stressful because you rarely get to rehearse them. MockMate gives students a safe place to practise real questions under a timer, see exactly what they missed, and improve attempt after attempt.</p><p>It started as a student project built to solve a real problem: walking into an interview prepared, not nervous.</p></div></div></section>
+<section id="testimonials"><div class="sec"><h2>What students say</h2><p>Real testimonials will appear here once students share them.</p></div><div class="grid">
+${[1,2,3].map(n=>`<div class="card"><span class="badge">SAMPLE</span><p>Placeholder feedback card ${n}. This space is reserved for a real student review.</p><p style="margin-top:10px;color:#fff;font-weight:700">— Sample student</p></div>`).join('')}</div><p class="note">These cards are clearly marked samples for development and are not real reviews.</p></section>
+<section id="faq"><div class="sec"><h2>Frequently asked questions</h2></div><div class="faq">
+<details><summary>Is MockMate free?</summary><p>Yes. It is a student project with no payment step.</p></details>
+<details><summary>How is my score calculated?</summary><p>Each answer is checked for the key concepts an interviewer expects. You see which you covered and missed. This is keyword and concept matching, not a human reviewer or a language model.</p></details>
+<details><summary>Do I need an account?</summary><p>Yes, a free account keeps your history private to you.</p></details>
+<details><summary>Can I add my own questions?</summary><p>Yes. Admin accounts can add, edit and delete questions and roles. The first account created becomes the admin.</p></details>
+<details><summary>Which roles are available?</summary><p>Full Stack Developer, Java Developer, Python Developer, Web Developer, SQL and Databases, and HR Round.</p></details></div></section>
+<section><div class="final"><h2>Ready to Ace Your Next Interview?</h2><p style="max-width:460px;margin:0 auto 22px">Take your first mock interview in under five minutes.</p><a class="btn" href="${go}">Get Started</a></div></section></div>
+<footer><div class="wrap"><div class="fgrid"><div><div class="brand">🎤 Mock<span>Mate</span></div><p>Your Next Interview. Your Best Performance.</p></div>
+<div><b>Explore</b><a href="#features">Features</a><a href="#about">About</a><a href="#testimonials">Testimonials</a><a href="#faq">FAQ</a></div>
+<div><b>Account</b><a href="#login">Login</a><a href="#register">Get Started</a></div><div><b>Contact</b><a href="mailto:harine812@gmail.com">harine812@gmail.com</a></div></div>
+<div class="copy">© ${new Date().getFullYear()} MockMate. All rights reserved.</div></div></footer>`}
+const DEMO=[['1. Choose your interview','Pick a track that matches the job you want.','<div class="role" style="pointer-events:none"><span class="ic">💻</span><span><b>Full Stack Developer</b><small>Timed · 90 seconds per question</small></span></div>'],
+['2. Take the mock interview','Answer each question before the timer ends.','<div class="row"><span>Question 1 of 4</span><span class="timer">74s</span></div><p style="color:#fff;font-weight:700">What is the difference between SQL and NoSQL databases?</p><textarea readonly style="min-height:80px">SQL uses tables and a fixed schema. NoSQL is flexible...</textarea>'],
+['3. Get instant feedback','See what you covered, what you missed, and a model answer.','<span class="chip y">✓ table</span><span class="chip y">✓ schema</span><span class="chip n">✗ scal</span><span class="chip n">✗ document</span><p>Model answer: SQL is relational with fixed schemas; NoSQL stores flexible documents and scales horizontally.</p>']];
+let ds=0,dt;
+function demoOpen(){ds=0;document.getElementById('dm').classList.add('on');demoShow();clearInterval(dt);dt=setInterval(()=>{if(ds<2){ds++;demoShow()}else clearInterval(dt)},4000)}
+function demoClose(){clearInterval(dt);document.getElementById('dm').classList.remove('on')}
+function demoGo(n){clearInterval(dt);ds=Math.max(0,Math.min(2,n));demoShow()}
+function demoShow(){const d=DEMO[ds];document.getElementById('mb').innerHTML=`<span class="badge">SAMPLE WALKTHROUGH</span><h2 class="t">${d[0]}</h2><p>${d[1]}</p>${d[2]}<div class="dots">${DEMO.map((x,i)=>`<i class="${i==ds?'on':''}"></i>`).join('')}</div>
+<div class="row"><button class="ghost" onclick="demoGo(${ds-1})" ${ds?'':'disabled'}>Back</button>${ds<2?`<button onclick="demoGo(${ds+1})">Next</button>`:`<a class="btn" href="${tok?'#app':'#register'}" onclick="demoClose()">Start Your Journey</a>`}</div>`}
+addEventListener('keydown',e=>{if(e.key=='Escape')demoClose()});
+function route(){const h=location.hash.slice(1);clearInterval(tick);
+if(h=='app'){if(!tok){location.hash='#login';return}return home()}
+if(h=='login'||h=='register'){if(tok){location.hash='#app';return}shell('site');authView(h=='register');return scrollTo(0,0)}
+shell('site');landing();const el=h&&document.getElementById(h);setTimeout(()=>el?el.scrollIntoView():scrollTo(0,0),0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
